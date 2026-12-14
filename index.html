@@ -181,8 +181,9 @@
           
         else {
           const div = document.createElement("span");
+          div.className = "param-key";
           div.textContent = key;
-          if (i == 2) div.textContent = key & "<br>" 
+          if (i == 2) {div.textContent = key & "<br>";}
           paramsPara.appendChild(span);
         }
       }
