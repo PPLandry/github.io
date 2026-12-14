@@ -155,6 +155,7 @@
 
     function renderEntries(entries) {
       paramsBody.replaceChildren();
+      const i;
 
       if (entries.length === 0) {
         const tr = document.createElement("tr");
@@ -167,7 +168,10 @@
         return;
       }
 
+      i=0;
       for (const [key, value] of entries) {
+        i=i+1;
+        if (i>3) {
         const tr = document.createElement("tr");
 
         const keyTd = document.createElement("td");
@@ -181,6 +185,7 @@
         tr.appendChild(keyTd);
         tr.appendChild(valueTd);
         paramsBody.appendChild(tr);
+        }
       }
     }
 
