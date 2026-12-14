@@ -152,10 +152,9 @@
 
   <script>
     const paramsBody = document.getElementById("params-body");
-
+    var i = 0;
     function renderEntries(entries) {
       paramsBody.replaceChildren();
-      const i;
 
       if (entries.length === 0) {
         const tr = document.createElement("tr");
@@ -168,23 +167,22 @@
         return;
       }
 
-      i=0;
       for (const [key, value] of entries) {
-        i=i+1;
-        if (i>3) {
-        const tr = document.createElement("tr");
-
-        const keyTd = document.createElement("td");
-        keyTd.className = "param-key";
-        keyTd.textContent = key;
-
-        const valueTd = document.createElement("td");
-        valueTd.className = "param-value";
-        valueTd.textContent = value || "—";
-
-        tr.appendChild(keyTd);
-        tr.appendChild(valueTd);
-        paramsBody.appendChild(tr);
+        i = i + 1;
+        if (i > 3) {
+          const tr = document.createElement("tr");
+  
+          const keyTd = document.createElement("td");
+          keyTd.className = "param-key";
+          keyTd.textContent = key;
+  
+          const valueTd = document.createElement("td");
+          valueTd.className = "param-value";
+          valueTd.textContent = value || "—";
+  
+          tr.appendChild(keyTd);
+          tr.appendChild(valueTd);
+          paramsBody.appendChild(tr);
         }
       }
     }
