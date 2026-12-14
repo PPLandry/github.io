@@ -133,7 +133,7 @@
 <body>
 
   <main class="card">
-    <h3>Stations de déchargement</h3>
+    <h3>Stations de déchargement1</h3>
     <p id="params-para"></p>
     <br>
     <table>
@@ -183,8 +183,8 @@
           const div = document.createElement("span");
           div.className = "param-key";
           div.textContent = key;
-          if (i == 2) {div.textContent = key & "<br>";}
-          paramsPara.appendChild(span);
+          if (i == 2) {div.textContent = key + "<br>";}
+          paramsPara.appendChild(div);
         }
       }
     }
