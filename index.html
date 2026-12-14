@@ -155,18 +155,8 @@
     var i = 0;
     function renderEntries(entries) {
       paramsBody.replaceChildren();
-
-      if (entries.length === 0) {
-        const tr = document.createElement("tr");
-        const td = document.createElement("td");
-        td.colSpan = 2;
-        td.className = "empty-message";
-        td.textContent = "Aucune information disponible dans l'URL.";
-        tr.appendChild(td);
-        paramsBody.appendChild(tr);
-        return;
-      }
-
+      
+      i=0;
       for (const [key, value] of entries) {
         i = i + 1;
         if (i > 3) {
@@ -187,6 +177,24 @@
       }
     }
 
+    function renderFooter(entries) {
+      i=0;
+      for (const [key, value] of entries) {
+        i = i + 1;
+        if (i <= 3) {
+          const tr = document.createElement("tr");
+  
+          const keyTd = document.createElement("td");
+          keyTd.className = "param-key";
+          keyTd.textContent = key;
+          keyTd.colSpan = 2;
+  
+          tr.appendChild(keyTd);
+          paramsBody.appendChild(tr);
+        }
+      }
+    }
+    
     if (typeof google !== "undefined" && google.script && google.script.url) {
       google.script.url.getLocation(function(location) {
         const entries = [];
@@ -196,6 +204,7 @@
           }
         }
         renderEntries(entries);
+        renderFooter(entries);
       });
     } else {
       const params = new URLSearchParams(window.location.search);
