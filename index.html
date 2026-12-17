@@ -147,8 +147,8 @@
     </table>
 
     <div class="actions">
-      <button type="button" class="print-btn" onclick="window.print()">Imprimer</button>
-      <button type="button" class="close-btn" onclick="window.close()">Fermer</button>
+      <button type="button" class="print-btn" onclick="doPrint()">Imprimer</button>
+      <button type="button" class="print-btn" onclick="window.close()">Fermer</button>
     </div>
   </main>
 
@@ -156,6 +156,11 @@
     const paramsBody = document.getElementById("params-body");
     const paramsPara = document.getElementById("params-para");
     var i = 0;
+
+    function doPrint() {
+      window.print();
+      window.close();
+    }
     
     function renderEntries(entries) {
       paramsBody.replaceChildren();
